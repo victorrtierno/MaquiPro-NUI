@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Contratistas | MaquiPro</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+<header><div class="container nav"><a class="brand" href="index.html"><span class="brandmark">M</span><span>MaquiPro<small>MAQUINARIA Y SERVICIOS</small></span></a><nav class="navlinks"><a href="index.html">Inicio</a><a href="index.html#maquinaria">Maquinaria</a><a href="index.html#servicios">Servicios</a><a class="active" href="contratistas.html">Contratistas</a><a href="index.html#contacto">Contacto</a></nav></div></header>
+<section class="pagehead"><div class="container"><div class="eyebrow">Área de operaciones</div><h1>Panel de contratistas</h1><p>Gestiona las tareas del frente de trabajo con una interacción adaptada a tu situación: utiliza la voz si tienes las manos ocupadas o los gestos si puedes utilizar la cámara.</p></div></section>
+<main class="module"><div class="container modulegrid">
+<section class="modulecard"><div class="modulehead"><h2>Centro de control de operaciones</h2><p>Selecciona el modo de interacción que mejor se adapte a tu actividad.</p></div>
+<div class="tabs"><button class="tab active" data-tab="voice">🎙 Control por voz</button><button class="tab" data-tab="hands">✋ Control por gestos</button></div>
+<div class="modulebody">
+<div class="modepanel active" id="voicePanel"><div class="voicebox"><button class="micbutton" id="micBtn" aria-label="Activar reconocimiento de voz">🎙</button><div class="status" id="voiceStatus">Pulsa para activar el reconocimiento</div><div class="hint" id="voiceTranscript">El sistema escuchará comandos en español y mostrará aquí lo que ha entendido.</div><div class="commands"><span class="chip">«Abrir puerta»</span><span class="chip">«Cerrar puerta»</span><span class="chip">«Iniciar carga»</span><span class="chip">«Detener máquina»</span><span class="chip">«Confirmar tarea»</span></div></div><p class="hint">La voz se procesa mediante el reconocimiento de voz del navegador (Web Speech API), cuando el navegador y sus permisos lo permiten.</p></div>
+<div class="modepanel" id="handsPanel"><div class="camera-shell" id="cameraShell"><div class="camera-placeholder" id="cameraPlaceholder"><div class="camicon">▣</div><strong>Control gestual con MediaPipe</strong><p>Activa la cámara para detectar las manos y ejecutar comandos.</p></div><video id="cameraVideo" autoplay playsinline muted hidden></video><canvas id="handCanvas" hidden></canvas></div><div class="camera-actions"><button class="btn" id="startCamera">Activar cámara</button><button class="btn dark" id="stopCamera" disabled>Detener cámara</button></div><div class="camera-status" id="handStatus">Cámara apagada. La activación requiere permiso del usuario.</div>
+<div class="gesture-guide">
+<div class="gesture"><strong><b>01</b> Deslizar derecha → izquierda</strong><small>Abrir puerta de acceso.</small></div>
+<div class="gesture"><strong><b>02</b> Deslizar izquierda → derecha</strong><small>Cerrar puerta de acceso.</small></div>
+<div class="gesture"><strong><b>03</b> Mano abierta</strong><small>Iniciar operación de carga.</small></div>
+<div class="gesture"><strong><b>04</b> Manos juntas / cruzadas</strong><small>Detener todos los equipos.</small></div>
+<div class="gesture"><strong><b>05</b> Pulgar arriba</strong><small>Confirmar la tarea seleccionada.</small></div>
+<div class="gesture"><strong><b>06</b> Puño cerrado</strong><small>Pausar la operación.</small></div>
+</div>
+<p class="hint">Mantén el gesto aproximadamente un segundo. Evita realizarlo cerca de otras personas o cuando pueda interferir con una operación física real.</p>
+</div>
+<div class="actiongrid">
+<button class="action" data-action="Abrir puerta"><span>↔</span><strong>Abrir puerta</strong></button>
+<button class="action" data-action="Cerrar puerta"><span>⇆</span><strong>Cerrar puerta</strong></button>
+<button class="action" data-action="Iniciar carga"><span>▣</span><strong>Iniciar carga</strong></button>
+<button class="action" data-action="Pausar operación"><span>Ⅱ</span><strong>Pausar operación</strong></button>
+<button class="action" data-action="Detener equipos"><span>✕</span><strong>Detener equipos</strong></button>
+<button class="action" data-action="Confirmar tarea"><span>✓</span><strong>Confirmar tarea</strong></button>
+</div>
+<div class="log"><div class="loghead"><span>Registro de tareas</span><span id="taskCount">0 tareas</span></div><div class="tasklist" id="taskList"><p class="hint">Todavía no hay tareas registradas. Utiliza la voz, los gestos o los botones de prueba.</p></div></div>
+</div></section>
+<aside>
+<div class="sidecard"><h3>¿Qué modo debo utilizar?</h3><p><strong>Voz:</strong> cuando tienes las manos ocupadas y puedes hablar con claridad.</p><p><strong>Gestos:</strong> cuando tienes disponibilidad para mostrar movimientos a la cámara y el entorno permite una detección fiable.</p><p><strong>Botones:</strong> alternativa de respaldo si la cámara o el micrófono no están disponibles.</p></div>
+<div class="sidecard"><h3>Estado del sistema</h3><ul><li id="stateVoice">Voz: pendiente de activar</li><li id="stateCamera">Cámara: apagada</li><li>Modo de demostración: acciones simuladas en esta web</li></ul><div class="alert">Este módulo es un prototipo académico. Los comandos no controlan maquinaria física, puertas reales ni sistemas de seguridad.</div></div>
+<div class="sidecard"><h3>Uso responsable</h3><p>Solicita permiso antes de activar sensores. Detén la cámara al terminar. No uses comandos gestuales mientras operas maquinaria real si pueden distraerte.</p></div>
+</aside>
+</div>
+<section class="container" style="padding-bottom:45px" id="optional3d"><div class="sectionhead"><div class="eyebrow">Ampliación opcional</div><h2>Visor 3D de una excavadora</h2><p>Explora un modelo esquemático. La vista 3D es demostrativa y no representa un modelo técnico a escala.</p></div><div class="modulecard" style="padding:18px"><canvas id="threeCanvas"></canvas><div class="threecontrols"><button class="btn dark" id="rotate3d">Rotar</button><button class="btn dark" id="zoomIn3d">Acercar</button><button class="btn dark" id="zoomOut3d">Alejar</button><button class="btn" id="reset3d">Restablecer vista</button></div><p class="hint">Este visor utiliza Three.js y geometrías básicas para construir una excavadora sencilla. Se puede ampliar con un modelo 3D externo.</p></div></section>
+</main><footer><div class="container foot"><span>© 2026 MaquiPro · Área de contratistas · Ingeniero: Víctor Tierno</span><a href="index.html">Volver a la página principal</a></div></footer><div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>
